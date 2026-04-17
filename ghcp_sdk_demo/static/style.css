@@ -32,6 +32,16 @@ header {
   padding: 2rem 1rem 1rem;
 }
 
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.header-content > div:first-child { text-align: left; }
+
 header h1 {
   font-size: 1.8rem;
   font-weight: 700;
@@ -41,6 +51,145 @@ header h1 {
   color: var(--text-muted);
   margin-top: 0.4rem;
   font-size: 0.95rem;
+}
+
+/* ─── 認証エリア ─── */
+.auth-area { display: flex; align-items: center; }
+
+.auth-badge {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 0.4rem 0.8rem;
+  border-radius: var(--radius);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.user-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+}
+
+.user-login {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.logout-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  padding: 0.3rem 0.8rem;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: 0.8rem;
+  transition: all 0.2s;
+}
+
+.logout-btn:hover {
+  border-color: #f85149;
+  color: #f85149;
+}
+
+/* ─── ログイン画面 ─── */
+.login-screen {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+}
+
+.login-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2.5rem;
+  text-align: center;
+  max-width: 420px;
+}
+
+.login-card h2 {
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
+}
+
+.login-card p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin-bottom: 0.5rem;
+}
+
+.login-note {
+  font-size: 0.8rem !important;
+  color: var(--orange) !important;
+  margin-bottom: 1.5rem !important;
+}
+
+.login-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: #238636;
+  color: #fff;
+  padding: 0.8rem 1.6rem;
+  border-radius: var(--radius);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.login-btn:hover {
+  background: #2ea043;
+}
+
+.login-btn svg {
+  flex-shrink: 0;
+}
+
+/* ─── Copilot バッジ & 警告 ─── */
+.copilot-badge {
+  font-size: 0.75rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+.copilot-ok {
+  background: rgba(63, 185, 80, 0.15);
+  color: var(--green);
+  border: 1px solid rgba(63, 185, 80, 0.3);
+}
+
+.copilot-ng {
+  background: rgba(210, 153, 34, 0.15);
+  color: var(--orange);
+  border: 1px solid rgba(210, 153, 34, 0.3);
+}
+
+.copilot-warning {
+  background: rgba(210, 153, 34, 0.1);
+  border: 1px solid var(--orange);
+  color: var(--orange);
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius);
+  margin: 0.5rem 1rem;
+  font-size: 0.85rem;
+  text-align: center;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 /* ─── タブナビ ─── */
@@ -138,12 +287,36 @@ header h1 {
 
 /* ─── 入力エリア ─── */
 .input-area {
-  display: flex;
-  gap: 0.5rem;
   padding: 0.8rem 0;
   border-top: 1px solid var(--border);
   margin-top: auto;
+  display: flex;
+  gap: 0.5rem;
 }
+
+.input-area:has(.tools-input-row) {
+  display: block;
+}
+
+.tools-input-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.tools-selector {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--purple);
+  padding: 0.5rem;
+  border-radius: var(--radius);
+  font-size: 0.8rem;
+  cursor: pointer;
+  outline: none;
+  min-width: 130px;
+}
+
+.tools-selector:hover { border-color: var(--purple); }
+.tools-selector:focus { border-color: var(--purple); }
 
 .input-area input[type="text"] {
   flex: 1;
@@ -229,22 +402,192 @@ header h1 {
   word-break: break-word;
 }
 
-/* ─── ツールバッジ ─── */
-.tools-list {
+/* ─── ツールアクションボタン ─── */
+.tools-buttons {
   display: flex;
   gap: 0.5rem;
-  margin-top: 0.6rem;
+  margin-top: 0.8rem;
   flex-wrap: wrap;
 }
 
-.tool-badge {
+.tool-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
   background: var(--surface-2);
   border: 1px solid var(--border);
-  padding: 0.3rem 0.7rem;
-  border-radius: 20px;
-  font-size: 0.75rem;
-  font-family: var(--font-mono);
   color: var(--purple);
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-family: var(--font-mono);
+  transition: all 0.2s;
+}
+
+.tool-action-btn:hover {
+  border-color: var(--purple);
+  background: rgba(188, 140, 255, 0.1);
+  transform: translateY(-1px);
+}
+
+.tool-action-btn:active {
+  transform: translateY(0);
+}
+
+.tool-action-icon { font-size: 1rem; }
+.tool-action-label { font-weight: 600; }
+
+/* ─── MCP サーバーカード ─── */
+.mcp-servers {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-top: 0.8rem;
+}
+
+.mcp-server-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.8rem 1rem;
+}
+
+.mcp-server-header {
+  margin-bottom: 0.3rem;
+}
+
+.mcp-server-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.mcp-server-toggle input[type="checkbox"] {
+  accent-color: var(--accent);
+  width: 16px;
+  height: 16px;
+}
+
+.mcp-server-icon { font-size: 1.1rem; }
+
+.mcp-server-name {
+  font-size: 0.9rem;
+  color: var(--accent);
+}
+
+.mcp-server-desc {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  margin-bottom: 0.5rem;
+}
+
+.mcp-sample-prompts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.mcp-sample-btn {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  padding: 0.3rem 0.7rem;
+  border-radius: 16px;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.mcp-sample-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ─── 権限承認リクエスト ─── */
+.message.permission-request {
+  background: rgba(210, 153, 34, 0.1);
+  border: 1px solid var(--orange);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.8rem 1rem;
+}
+
+.permission-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.permission-icon { font-size: 1.2rem; }
+
+.permission-text {
+  font-size: 0.85rem;
+  color: var(--text);
+}
+
+.permission-command {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.5rem 0.8rem;
+  margin: 0;
+  overflow-x: auto;
+  max-height: 150px;
+}
+
+.permission-command code {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--orange);
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.permission-buttons {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.permission-approve, .permission-deny {
+  border: none;
+  padding: 0.4rem 1rem;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: opacity 0.2s;
+}
+
+.permission-approve {
+  background: var(--green);
+  color: #fff;
+}
+
+.permission-deny {
+  background: #f85149;
+  color: #fff;
+}
+
+.permission-approve:hover, .permission-deny:hover { opacity: 0.85; }
+
+.message.permission-approved {
+  background: rgba(63, 185, 80, 0.1);
+  border: 1px solid var(--green);
+  color: var(--green);
+  font-size: 0.85rem;
+  padding: 0.6rem 1rem;
+}
+
+.message.permission-denied {
+  background: rgba(248, 81, 73, 0.1);
+  border: 1px solid #f85149;
+  color: #f85149;
+  font-size: 0.85rem;
+  padding: 0.6rem 1rem;
 }
 
 /* ─── ローディング ─── */

@@ -8,73 +8,125 @@
 </head>
 <body>
   <header>
-    <h1>🚀 GitHub Copilot SDK Demo</h1>
-    <p class="subtitle">github-copilot-sdk の主要機能をブラウザ上で体験</p>
+    <div class="header-content">
+      <div>
+        <h1>🚀 GitHub Copilot SDK Demo</h1>
+        <p class="subtitle">github-copilot-sdk の主要機能をブラウザ上で体験</p>
+      </div>
+      <div class="auth-area" id="auth-area">
+        <!-- JS で認証状態に応じて表示 -->
+      </div>
+    </div>
   </header>
 
-  <nav class="tabs">
-    <button class="tab active" data-tab="chat">💬 チャット</button>
-    <button class="tab" data-tab="codegen">🔨 コード生成</button>
-    <button class="tab" data-tab="tools">🛠️ カスタムツール</button>
-  </nav>
-
-  <!-- チャットデモ -->
-  <section id="tab-chat" class="tab-content active">
-    <div class="demo-description">
-      <h2>チャットデモ</h2>
-      <p>Copilot SDK のストリーミングチャット機能。トークンがリアルタイムに表示されます。</p>
-      <code>session = await client.create_session({"model": "...", "streaming": True})</code>
+  <!-- ログイン画面（未認証時に表示） -->
+  <section id="login-screen" class="login-screen" style="display: none;">
+    <div class="login-card">
+      <h2>🔐 ログインが必要です</h2>
+      <p>GitHub Copilot SDK デモを使用するには、GitHub アカウントでログインしてください。</p>
+      <p class="login-note">※ GitHub Copilot のサブスクリプションが必要です</p>
+      <a href="/auth/login" class="login-btn">
+        <svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor">
+          <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38
+          0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15
+          -.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87
+          .51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12
+          0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82
+          2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65
+          3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013
+          0 0016 8c0-4.42-3.58-8-8-8z"/>
+        </svg>
+        GitHub でログイン
+      </a>
     </div>
-    <div class="chat-container" id="chat-messages"></div>
-    <form id="chat-form" class="input-area">
-      <input type="text" id="chat-input" placeholder="メッセージを入力..." autocomplete="off">
-      <button type="submit">送信</button>
-    </form>
   </section>
 
-  <!-- コード生成デモ -->
-  <section id="tab-codegen" class="tab-content">
-    <div class="demo-description">
-      <h2>コード生成デモ</h2>
-      <p>自然言語からコードを生成。<code>system_message</code> でコード生成に特化した指示を設定。</p>
-    </div>
-    <form id="codegen-form" class="codegen-input">
-      <div class="form-row">
-        <select id="codegen-language">
-          <option value="python">Python</option>
-          <option value="javascript">JavaScript</option>
-          <option value="typescript">TypeScript</option>
-          <option value="go">Go</option>
-          <option value="rust">Rust</option>
-          <option value="java">Java</option>
-          <option value="csharp">C#</option>
-        </select>
-        <input type="text" id="codegen-input" placeholder="生成したいコードの説明..." autocomplete="off">
-        <button type="submit">生成</button>
+  <!-- メインコンテンツ（認証済みで表示） -->
+  <div id="main-content" style="display: none;">
+    <nav class="tabs">
+      <button class="tab active" data-tab="chat">💬 チャット</button>
+      <button class="tab" data-tab="codegen">🔨 コード生成</button>
+      <button class="tab" data-tab="tools">🛠️ カスタムツール</button>
+      <button class="tab" data-tab="mcp">☁️ MCP サーバー</button>
+    </nav>
+
+    <!-- チャットデモ -->
+    <section id="tab-chat" class="tab-content active">
+      <div class="demo-description">
+        <h2>チャットデモ</h2>
+        <p>Copilot SDK のストリーミングチャット機能。トークンがリアルタイムに表示されます。</p>
+        <code>session = await client.create_session({"model": "...", "streaming": True})</code>
       </div>
-    </form>
-    <div class="code-output" id="codegen-output">
-      <pre><code id="codegen-code"></code></pre>
-    </div>
-  </section>
+      <div class="chat-container" id="chat-messages"></div>
+      <form id="chat-form" class="input-area">
+        <input type="text" id="chat-input" placeholder="メッセージを入力..." autocomplete="off">
+        <button type="submit">送信</button>
+      </form>
+    </section>
 
-  <!-- カスタムツールデモ -->
-  <section id="tab-tools" class="tab-content">
-    <div class="demo-description">
-      <h2>カスタムツールデモ</h2>
-      <p><code>@define_tool</code> で定義したツールを LLM が自動的に呼び出します。</p>
-      <div class="tools-list">
-        <span class="tool-badge">🕐 get_current_time</span>
-        <span class="tool-badge">🧮 calculate</span>
-        <span class="tool-badge">🌤️ fetch_weather</span>
+    <!-- コード生成デモ -->
+    <section id="tab-codegen" class="tab-content">
+      <div class="demo-description">
+        <h2>コード生成デモ</h2>
+        <p>自然言語からコードを生成。<code>system_message</code> でコード生成に特化した指示を設定。</p>
       </div>
-    </div>
-    <div class="chat-container" id="tools-messages"></div>
-    <form id="tools-form" class="input-area">
-      <input type="text" id="tools-input" placeholder="例: 東京の天気と 123 * 456 を教えて" autocomplete="off">
-      <button type="submit">送信</button>
-    </form>
-  </section>
+      <form id="codegen-form" class="codegen-input">
+        <div class="form-row">
+          <select id="codegen-language">
+            <option value="python">Python</option>
+            <option value="javascript">JavaScript</option>
+            <option value="typescript">TypeScript</option>
+            <option value="go">Go</option>
+            <option value="rust">Rust</option>
+            <option value="java">Java</option>
+            <option value="csharp">C#</option>
+          </select>
+          <input type="text" id="codegen-input" placeholder="生成したいコードの説明..." autocomplete="off">
+          <button type="submit">生成</button>
+        </div>
+      </form>
+      <div class="code-output" id="codegen-output">
+        <pre><code id="codegen-code"></code></pre>
+      </div>
+    </section>
+
+    <!-- カスタムツールデモ -->
+    <section id="tab-tools" class="tab-content">
+      <div class="demo-description">
+        <h2>カスタムツールデモ</h2>
+        <p><code>@define_tool</code> で定義したツールを LLM が自動的に呼び出します。下のボタンをクリックすると自動でプロンプトが入力されます。</p>
+        <div class="tools-buttons" id="tools-buttons">
+          <!-- JS で動的に描画 -->
+        </div>
+      </div>
+      <div class="chat-container" id="tools-messages"></div>
+      <form id="tools-form" class="input-area">
+        <div class="tools-input-row">
+          <select id="tools-selector" class="tools-selector" title="ツールを選択してチャットに挿入">
+            <option value="">🛠️ ツール挿入</option>
+          </select>
+          <input type="text" id="tools-input" placeholder="例: @fetch_weather 東京の天気を教えて" autocomplete="off">
+          <button type="submit">送信</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- MCP サーバーデモ -->
+    <section id="tab-mcp" class="tab-content">
+      <div class="demo-description">
+        <h2>MCP サーバーデモ</h2>
+        <p><code>SessionConfig.mcp_servers</code> で外部 MCP サーバーを接続し、AI がそのツールを使って回答します。</p>
+        <div class="mcp-servers" id="mcp-servers">
+          <!-- JS で動的に描画 -->
+        </div>
+      </div>
+      <div class="chat-container" id="mcp-messages"></div>
+      <form id="mcp-form" class="input-area">
+        <input type="text" id="mcp-input" placeholder="例: Azure App Service の料金を教えて" autocomplete="off">
+        <button type="submit">送信</button>
+      </form>
+    </section>
+  </div>
 
   <footer>
     <p>Powered by <a href="https://github.com/github/copilot-sdk" target="_blank">github-copilot-sdk</a></p>
