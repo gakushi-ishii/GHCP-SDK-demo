@@ -77,7 +77,7 @@ async def codegen(
                     done.set()
 
             session.on(on_event)
-            await session.send({"prompt": prompt})
+            await session.send(prompt)
 
             while not done.is_set() or not chunks.empty():
                 try:

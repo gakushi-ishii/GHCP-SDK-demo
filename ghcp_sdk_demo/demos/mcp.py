@@ -229,7 +229,7 @@ async def mcp_chat(
                     done.set()
 
             session.on(on_event)
-            await session.send({"prompt": body.prompt})
+            await session.send(body.prompt)
 
             while not done.is_set() or not chunks.empty():
                 try:
