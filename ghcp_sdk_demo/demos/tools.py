@@ -15,6 +15,7 @@ from pydantic import BaseModel, Field
 
 from copilot import CopilotClient, define_tool
 
+from ghcp_sdk_demo.demos.permissions import auto_approve_permission
 from ghcp_sdk_demo.dependencies import get_user_client, release_user_client
 
 router = APIRouter(tags=["tools"])
@@ -187,18 +188,17 @@ async def tools_demo(
     async def event_stream():
         try:
             session = await client.create_session(
-                {
-                    "model": body.model,
-                    "streaming": True,
-                    "tools": TOOLS_LIST,
-                    "system_message": {
-                        "content": (
-                            "あなたはアシスタントです。"
-                            "必要に応じてツールを使って正確な情報を提供してください。"
-                            "ツールの結果を自然な日本語で説明してください。"
-                        )
-                    },
-                }
+                model=body.model,
+                streaming=True,
+                tools=TOOLS_LIST,
+                system_message={
+                    "content": (
+                        "あなたはアシスタントです。"
+                        "必要に応じてツールを使って正確な情報を提供してください。"
+                        "ツールの結果を自然な日本語で説明してください。"
+                    )
+                },
+                on_permission_request=auto_approve_permission,
             )
             done = asyncio.Event()
             chunks: asyncio.Queue[str | None] = asyncio.Queue()

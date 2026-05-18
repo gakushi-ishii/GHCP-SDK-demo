@@ -14,6 +14,7 @@ from pydantic import BaseModel
 
 from copilot import CopilotClient
 
+from ghcp_sdk_demo.demos.permissions import auto_approve_permission
 from ghcp_sdk_demo.dependencies import get_user_client, release_user_client
 
 router = APIRouter(tags=["chat"])
@@ -39,7 +40,9 @@ async def chat(
     async def event_stream():
         try:
             session = await client.create_session(
-                {"model": body.model, "streaming": True}
+                model=body.model,
+                streaming=True,
+                on_permission_request=auto_approve_permission,
             )
             done = asyncio.Event()
             chunks: asyncio.Queue[str | None] = asyncio.Queue()
