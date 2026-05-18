@@ -15,10 +15,10 @@ dependencies = [
     "cryptography>=43.0.0",
 ]
 
-[project.optional-dependencies]
+[dependency-groups]
 dev = [
-    "mypy>=1.11.0",
-    "black>=24.0.0",
+    "mypy>=1.13.0",
+    "black>=24.10.0",
     "pytest>=8.0.0",
 ]
 
