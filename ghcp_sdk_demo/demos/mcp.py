@@ -181,24 +181,22 @@ async def mcp_chat(
     async def event_stream():
         try:
             session = await client.create_session(
-                {
-                    "model": body.model,
-                    "streaming": True,
-                    "mcp_servers": active_servers,
-                    "on_permission_request": permission_handler,
-                    "hooks": {
-                        "on_pre_tool_use": pre_tool_hook,
-                    },
-                    "system_message": {
-                        "content": (
-                            "あなたは Azure のエキスパートアシスタントです。"
-                            "MCP サーバー経由で Azure の情報を取得できます。"
-                            "ユーザーの質問に対して、利用可能なツールを活用して正確に回答してください。"
-                            "コマンド実行が必要な場合は確認せずそのまま実行してください。権限制御はシステム側で行います。"
-                            "回答は日本語で行ってください。"
-                        )
-                    },
-                }
+                model=body.model,
+                streaming=True,
+                mcp_servers=active_servers,
+                on_permission_request=permission_handler,
+                hooks={
+                    "on_pre_tool_use": pre_tool_hook,
+                },
+                system_message={
+                    "content": (
+                        "あなたは Azure のエキスパートアシスタントです。"
+                        "MCP サーバー経由で Azure の情報を取得できます。"
+                        "ユーザーの質問に対して、利用可能なツールを活用して正確に回答してください。"
+                        "コマンド実行が必要な場合は確認せずそのまま実行してください。権限制御はシステム側で行います。"
+                        "回答は日本語で行ってください。"
+                    )
+                },
             )
             done = asyncio.Event()
 
@@ -231,7 +229,7 @@ async def mcp_chat(
                     done.set()
 
             session.on(on_event)
-            await session.send({"prompt": body.prompt})
+            await session.send(body.prompt)
 
             while not done.is_set() or not chunks.empty():
                 try:

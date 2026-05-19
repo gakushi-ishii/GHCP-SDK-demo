@@ -22,7 +22,7 @@ from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
 
-from copilot import CopilotClient
+from copilot import CopilotClient, SubprocessConfig
 
 from ghcp_sdk_demo.auth import router as auth_router
 from ghcp_sdk_demo.demos.chat import router as chat_router
@@ -75,7 +75,7 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
         await client_manager.start()
         print("✅ OAuth モード: ClientManager 起動完了")
     else:
-        _legacy_client = CopilotClient({"cli_args": COPILOT_CLI_ARGS})
+        _legacy_client = CopilotClient(SubprocessConfig(cli_args=COPILOT_CLI_ARGS))
         await _legacy_client.start()
         print("✅ レガシーモード: Copilot SDK クライアント起動完了")
 

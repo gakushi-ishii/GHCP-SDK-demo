@@ -76,10 +76,22 @@ SESSION_SECRET_KEY=your_random_secret_key
 > ⚠️ ユーザーには GitHub Copilot のサブスクリプション（Free 含む）が必要です。
 > 未契約の場合は警告が表示されます。
 
-### 3. サーバー起動
+### 3. 依存関係のインストール
+
+このプロジェクトは [uv](https://docs.astral.sh/uv/) でパッケージを管理しています。
 
 ```bash
-python -m ghcp_sdk_demo
+# uv のインストール（未インストールの場合）
+curl -LsSf https://astral.sh/uv/install.sh | sh
+
+# 依存関係を同期（.venv が自動作成されます）
+uv sync
+```
+
+### 4. サーバー起動
+
+```bash
+uv run python -m ghcp_sdk_demo
 ```
 
 ブラウザで http://localhost:8000 を開きます。

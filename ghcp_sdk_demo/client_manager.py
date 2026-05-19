@@ -10,7 +10,7 @@ import time
 from dataclasses import dataclass, field
 from typing import Optional
 
-from copilot import CopilotClient
+from copilot import CopilotClient, SubprocessConfig
 
 logger = logging.getLogger(__name__)
 
@@ -96,11 +96,11 @@ class ClientManager:
                     )
 
             client = CopilotClient(
-                {
-                    "github_token": github_token,
-                    "use_logged_in_user": False,
-                    "cli_args": self._cli_args,
-                }
+                SubprocessConfig(
+                    github_token=github_token,
+                    use_logged_in_user=False,
+                    cli_args=self._cli_args,
+                )
             )
             await client.start()
             logger.info("Created CopilotClient for user %d", user_id)
